@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply font-body antialiased;
+  }
+  body {
+    @apply bg-porcelain text-circuit dark:bg-circuit dark:text-porcelain transition-colors duration-300;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  ::selection {
+    @apply bg-charge/30;
+  }
+  :focus-visible {
+    outline: 2px solid theme('colors.volt.DEFAULT');
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 dark:bg-circuit-soft/70 backdrop-blur-xl border border-white/60 dark:border-circuit-line/60 shadow-glass dark:shadow-glass-dark rounded-2xl;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-volt-gradient text-white font-semibold px-5 py-3 shadow-lg shadow-volt/20 active:scale-[0.98] transition-transform disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-porcelain-line/60 dark:bg-circuit-line/60 text-circuit dark:text-porcelain font-semibold px-5 py-3 active:scale-[0.98] transition-transform;
+  }
+  .input-field {
+    @apply w-full rounded-2xl border border-porcelain-line dark:border-circuit-line bg-white dark:bg-circuit-soft px-4 py-3 text-sm outline-none focus:border-volt transition-colors placeholder:text-slate-400;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+}
